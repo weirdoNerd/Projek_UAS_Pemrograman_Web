@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TryOutify - Persiapan Ujian Kesetaraan</title>
+    <link rel="stylesheet" href="indec.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="index.js"></script>
+</head>
+<body>
+    <script src="index.js"></script>
+    <nav class="navbar">
+        <a href="#" class="nav-logo">TryOutify</a>
+        <div class="nav-menu">  
+            <a href="#">Beranda</a>
+            <a href="#paket">Paket Belajar</a>
+            <a href="https://itpln.ac.id" target="_blank">Tentang Kampus</a>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        
+        <div class="promo-card">
+            <div class="content-left">
+                <div class="tagline">Coba TryOutify | Tempat Kursus Gratis</div>
+                <h1>Ambil Kursus Anda<br>Secara Gratis Di Sini!</h1>
+                <p class="description">Ambil kursi, siapkan minum, belajar<br>bersama, Panjat Karirmu.</p>
+                <a href="#paket" class="btn-belajar">Ayo Mulai &rarr;</a>
+            </div>
+            <div class="visual-right">
+                <div class="window-frame">
+                    <p>A B C D E F G H I J K L M</p>
+                    <p>N O P Q R S T U V X Y Z</p>
+                    <br><p>1 2 3 4 5 6 7 8 9 10</p>
+                    <br><p>Hello! How are you today?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="paket-section" id="paket">
+            <h2 class="paket-title">Pilih Paket Kesetaraan</h2>
+            <div class="paket-container">
+                <div class="paket-card bg-merah" onclick="pilihPaket('Paket A (Setara SD)')">
+                    <h3>Paket A</h3>
+                    <p>Setara SD</p>
+                </div>
+                <div class="paket-card bg-biru" onclick="pilihPaket('Paket B (Setara SMP)')">
+                    <h3>Paket B</h3>
+                    <p>Setara SMP</p>
+                </div>
+                <div class="paket-card bg-abu" onclick="pilihPaket('Paket C (Setara SMA)')">
+                    <h3>Paket C</h3>
+                    <p>Setara SMA</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 TryOutify Project. Supported by <a href="https://itpln.ac.id" target="_blank">Institut Teknologi PLN</a></p>
+    </footer>
+
+</body>
+</html>

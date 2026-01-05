@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Berlangsung - TryOutify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ujian.css">
+<body>
+
+    <div class="container">
+        <div class="header-ujian">
+            <h2 id="judulMapel">Memuat Soal...</h2>
+            <div class="timer">Sisa Waktu: --:--</div>
+        </div>
+
+        <form id="formUjian">
+            <div id="soalContainer">
+                </div>
+            <button type="button" class="btn-submit" onclick="selesaiUjian()">Kirim Jawaban & Selesai</button>
+        </form>
+    </div>
+    <script>
+         // --- 1. DATA BANK SOAL (DUMMY) ---
+        // Supaya tidak kepanjangan, kita buat 3 soal per mapel.
+        // Nanti nilainya dikonversi (Jika benar 3/3, nilainya Full 40 poin)
+        const bankSoal = {
+            'matematika': [
+                { q: "Berapa hasil dari 12 x 12?", options: ["124", "144", "140", "120"], answer: 1 }, // Index 1 = 144
+                { q: "Jika x + 5 = 10, berapakah nilai x?", options: ["3", "4", "5", "6"], answer: 2 },
+                { q: "Bangun datar yang memiliki 3 sisi disebut?", options: ["Persegi", "Lingkaran", "Segitiga", "Trapesium"], answer: 2 }
+            ],
+            'bahasa': [
+                { q: "Lawan kata (antonim) dari 'Panas' adalah?", options: ["Dingin", "Hangat", "Mendidih", "Terbakar"], answer: 0 },
+                { q: "Manakah penulisan yang benar?", options: ["Di makan", "Dimakan", "Di-makan", "Dima kan"], answer: 1 },
+                { q: "Sinonim dari kata 'Pintar' adalah?", options: ["Bodoh", "Cerdas", "Malas", "Lambat"], answer: 1 }
+            ],
+            'sains': [
+                { q: "Planet terdekat dari matahari adalah?", options: ["Bumi", "Mars", "Merkurius", "Venus"], answer: 2 },
+                { q: "Zat hijau daun disebut?", options: ["Stomata", "Klorofil", "Xilem", "Floem"], answer: 1 },
+                { q: "Hewan pemakan daging disebut?", options: ["Herbivora", "Karnivora", "Omnivora", "Insectivora"], answer: 1 }
+            ]
+        };
+
+        // --- 2. LOGIKA LOAD SOAL ---
+        const mapelAktif = localStorage.getItem('current_mapel'); // Diambil dari Dashboard
+        const soalList = bankSoal[mapelAktif];
+
+        if (!mapelAktif || !soalList) {
+            alert("Terjadi kesalahan! Kembali ke dashboard.");
+            window.location.href = 'dashboard.html';
+        }
+
+        document.getElementById('judulMapel').innerText = `Ujian: ${mapelAktif.toUpperCase()}`;
+
+        // Render Soal ke HTML
+        const container = document.getElementById('soalContainer');
+        soalList.forEach((item, index) => {
+            let html = `
+            <div class="soal-card">
+                <span class="nomor-soal">Soal No. ${index + 1}</span>
+                <p class="pertanyaan">${item.q}</p>
+                <div class="pilihan-container">
+            `;
+            
+            // Render Pilihan Ganda
+            item.options.forEach((opt, i) => {
+                html += `
+                <label class="pilihan-label">
+                    <input type="radio" name="soal${index}" value="${i}">
+                    ${opt}
+                </label>`;
+            });
+
+            html += `</div></div>`;
+            container.innerHTML += html;
+        });
+
+        // --- 3. LOGIKA HITUNG NILAI ---
+        function selesaiUjian() {
+            if(!confirm("Yakin ingin mengumpulkan jawaban?")) return;
+
+            let jawabanBenar = 0;
+            const totalSoal = soalList.length;
+
+            // Cek Jawaban
+            soalList.forEach((item, index) => {
+                const opsiTerpilih = document.querySelector(`input[name="soal${index}"]:checked`);
+                if (opsiTerpilih && parseInt(opsiTerpilih.value) === item.answer) {
+                    jawabanBenar++;
+                }
+            });
+
+            // Konversi Nilai ke Skala 40 Poin (Sesuai request total 120 poin utk 3 mapel)
+            // Rumus: (Benar / TotalSoal) * 40
+            const skorAkhir = Math.round((jawabanBenar / totalSoal) * 40);
+
+            // Simpan ke LocalStorage
+            let progresUser = JSON.parse(localStorage.getItem('user_progres'));
+            progresUser[mapelAktif] = skorAkhir;
+            localStorage.setItem('user_progres', JSON.stringify(progresUser));
+
+            alert(`Ujian Selesai! Anda benar ${jawabanBenar} dari ${totalSoal} soal.\nSkor tersimpan: ${skorAkhir}`);
+            window.location.href = 'dashboard.html';
+        }</script>
+    </script>
+</body>
+</html>

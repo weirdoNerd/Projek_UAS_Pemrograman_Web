@@ -1,0 +1,98 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Agar footer selalu di bawah */
+        }
+
+        /* --- NAVIGATION BAR --- */
+        .navbar {
+            background-color: white;
+            padding: 15px 5% 15px 5%; /* Kanan kiri 5% agar rapi */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .nav-logo { font-size: 20px; font-weight: 600; color: #5444bc; text-decoration: none; }
+        .nav-menu a {
+            text-decoration: none; color: #666; margin-left: 20px; font-size: 14px; transition: 0.3s;
+        }
+        .nav-menu a:hover { color: #5444bc; }
+
+        /* --- MAIN CONTENT WRAPPER --- */
+        .main-wrapper {
+            flex: 1; /* Mendorong footer ke bawah */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* --- HERO SECTION (KARTU UNGU) --- */
+        .promo-card {
+            background-color: #5444bc;
+            width: 100%; max-width: 900px;
+            border-radius: 20px; padding: 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            color: white; box-shadow: 0 10px 30px rgba(84, 68, 188, 0.3);
+            flex-wrap: wrap; gap: 40px; margin-bottom: 50px;
+        }
+        .content-left { flex: 1; min-width: 300px; }
+        .tagline { font-size: 14px; font-weight: 300; margin-bottom: 10px; opacity: 0.9; }
+        h1 { font-size: 36px; font-weight: 600; line-height: 1.2; margin-bottom: 15px; }
+        .description { font-size: 16px; font-weight: 300; margin-bottom: 30px; opacity: 0.9; line-height: 1.5; }
+        .btn-belajar {
+            display: inline-flex; align-items: center; padding: 12px 24px;
+            background: transparent; border: 1px solid white; border-radius: 8px;
+            color: white; text-decoration: none; transition: 0.3s; cursor: pointer;
+        }
+        .btn-belajar:hover { background: white; color: #5444bc; }
+        
+        /* Visual Kanan (Window) */
+        .visual-right { flex: 1; display: flex; justify-content: center; min-width: 300px; }
+        .window-frame {
+            background-color: #dcdcdc; border: 12px solid #eba65c;
+            border-radius: 20px; padding: 30px; width: 100%; max-width: 350px;
+            color: #1a1a1a; font-family: monospace;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- PILIHAN PAKET SECTION --- */
+        .paket-section { text-align: center; width: 100%; max-width: 900px; }
+        .paket-title { font-size: 24px; font-weight: 600; margin-bottom: 20px; color: #333; }
+        .paket-container { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        
+        .paket-card {
+            flex: 1; min-width: 200px; padding: 30px; border-radius: 15px;
+            color: white; cursor: pointer; text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .paket-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .paket-card h3 { font-size: 28px; margin-bottom: 5px; }
+        .paket-card p { font-size: 14px; opacity: 0.9; }
+
+        /* Warna Paket */
+        .bg-merah { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+        .bg-biru { background: linear-gradient(135deg, #2193b0, #6dd5ed); }
+        .bg-abu { background: linear-gradient(135deg, #bdc3c7, #2c3e50); }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1a1a1a; color: white;
+            text-align: center; padding: 20px; margin-top: auto;
+        }
+        footer a { color: #eba65c; text-decoration: none; font-weight: 600; }
+        footer a:hover { text-decoration: underline; }
+
+        /* Responsif HP */
+        @media (max-width: 768px) {
+            .promo-card { flex-direction: column; text-align: center; padding: 30px; }
+            .btn-belajar { width: 100%; justify-content: center; }
+            h1 { font-size: 28px; }
+            .paket-container { flex-direction: column; }
+        }
